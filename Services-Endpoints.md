@@ -1,6 +1,6 @@
 ## Services Endpoints
 
-API root: http://54.174.131.124/api
+API root: `http://54.174.131.124/api`
 
 1. POST /extract/textract
 
