@@ -2,6 +2,8 @@
 
 API root: `http://54.174.131.124/api`
 
+Content-type: `application/json`
+
 1. POST /extract/textract
 
 ```
