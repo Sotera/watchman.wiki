@@ -1,1 +1,1 @@
-List of Watchman services: https://github.com/justinlueders/entityExtractor/wiki/Services-Endpoints
+List of Watchman services: https://github.com/justinlueders/entityExtractor/wiki/Services-API
