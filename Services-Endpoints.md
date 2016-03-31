@@ -19,12 +19,21 @@ mime_type: "text/html",
 extract_type: "mitie" # mitie, stanford
 ```
 
-### POST /extract/neuraltalk2
+### POST /extract/addimageurls
 
-Note: this endpoint responds slowly, since images are processed synchronously. (TODO: return a SHA and allow the client to fetch the caption async)
+Note: used in conjunction with /getcaptions for neuraltalk2 processing
 
 ```
-image_url: "https://upload.wikimedia.org/wikipedia/commons/a/a8/Roskilde_Station_2015-03-30-4761.jpg"
+["https://upload.wikimedia.org/wikipedia/commons/a/a8/Roskilde_Station_2015-03-30-4761.jpg",
+"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Kaiseradler_Aquila_heliaca_e_amk.jpg/320px-Kaiseradler_Aquila_heliaca_e_amk.jpg"]
+
+# returns an array of objects with 'sha256sum' property. pass those values to /getcaptions
+```
+
+### POST /extract/getcaptions
+
+```
+["734f4","938f9"]
 ```
 
 ### POST /geocoder/forward-geo
