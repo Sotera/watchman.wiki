@@ -4,6 +4,20 @@ API root: `/api`
 
 Content-type: `application/json`
 
+### POST /translate/detect
+
+```
+text: "el perro is muy peludo"
+```
+
+### POST /translate/en
+
+#### text to English
+
+```
+text: "el perro is muy peludo"
+```
+
 ### POST /extract/textract
 
 ```
