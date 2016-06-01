@@ -1,1 +1,1 @@
-[☛ Watchman endpoints](https://github.com/Sotera/watchman/wiki/Services-API): 
+[☛ Watchman endpoints](https://github.com/Sotera/watchman/wiki/Services-API)
