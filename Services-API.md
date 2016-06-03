@@ -7,7 +7,7 @@ Content-type: `application/json`
 ### POST /translate/detect
 
 ```
-text: "el perro is muy peludo"
+{"text": "el perro is muy peludo"}
 ```
 
 ### POST /translate/en
@@ -15,22 +15,22 @@ text: "el perro is muy peludo"
 #### text to English
 
 ```
-text: "el perro is muy peludo"
+{"text": "el perro is muy peludo"}
 ```
 
 ### POST /extract/textract
 
 ```
-text: "<p>Barack Obama</p>",
-mime_type: "text/html"
+{"text": "<p>Barack Obama</p>",
+"mime_type": "text/html"}
 ```
 
 ### POST /extract/run
 
 ```
-text: "<p>Barack Obama</p>",
-mime_type: "text/html",
-extract_type: "mitie" # mitie, stanford
+{"text": "<p>Barack Obama</p>",
+"mime_type": "text/html",
+"extract_type": "mitie"} # mitie, stanford
 ```
 
 ### POST /extract/addimageurls
@@ -55,5 +55,5 @@ Note: used in conjunction with /getcaptions for neuraltalk2 processing
 ### POST /geocoder/forward-geo
 
 ```
-address: "123 Main St. Austin TX"
+{"address": "123 Main St. Austin TX"}
 ```
