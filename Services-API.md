@@ -25,7 +25,7 @@ Content-type: `application/json`
 "mime_type": "text/html"}
 ```
 
-### POST /extract/run
+### POST /extract/entities
 
 ```
 {"text": "<p>Barack Obama</p>",
