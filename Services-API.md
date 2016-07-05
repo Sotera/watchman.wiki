@@ -65,7 +65,7 @@ Note: Used in conjunction with /jobs/status
 ```
 {"archive_url": "https://s3.amazon.com/path/to/file.zip"}
 
-# returns job_id for querying job status via jobs/status endpoint
+# returns job_id for querying jobs/status endpoint
 ```
 
 ### POST /jobs/status
