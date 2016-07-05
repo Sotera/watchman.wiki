@@ -57,3 +57,21 @@ Note: used in conjunction with /getcaptions for neuraltalk2 processing
 ```
 {"address": "123 Main St. Austin TX"}
 ```
+
+### POST /extract/features
+
+Note: Used in conjunction with /jobs/status
+
+```
+{"archive_url": "https://s3.amazon.com/path/to/file.zip"}
+
+# returns job_id for querying job status via jobs/status endpoint
+```
+
+### POST /jobs/status
+
+```
+{"job_id": "abc123"}
+
+# returns object with 'status' and 'data' properties. data is a feature vector.
+```
