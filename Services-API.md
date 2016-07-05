@@ -35,7 +35,7 @@ Content-type: `application/json`
 
 ### POST /extract/addimageurls
 
-Note: used in conjunction with /getcaptions for neuraltalk2 processing
+Note: used in conjunction with `/getcaptions` for neuraltalk2 processing
 
 ```
 # post array of image urls
@@ -60,7 +60,8 @@ Note: used in conjunction with /getcaptions for neuraltalk2 processing
 
 ### POST /extract/features
 
-Note: Used in conjunction with /jobs/status
+Note: Used in conjunction with `/jobs/status` endpoint.
+Currently, must be a public access .zip file.
 
 ```
 {"archive_url": "https://s3.amazon.com/path/to/file.zip"}
