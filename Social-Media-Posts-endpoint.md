@@ -12,6 +12,7 @@ HTTP basic auth can be enabled for the endpoint, as needed.
 curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" -d "{
   \"post_id\": \"101\",
   \"post_type\": \"twitter\",
+  \"lang\": \"en\",
   \"text\": \"about cats\",
   \"hashtags\": [\"cats\", \"meow\"],
   \"timestamp_ms\": 1470237258000,
