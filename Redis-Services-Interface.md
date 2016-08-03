@@ -1,4 +1,4 @@
-## Purpose: describe input/output formats for all Redis-based services.
+## Purpose: describes input/output formats for all Redis-based services.
 
 ## Input
 
