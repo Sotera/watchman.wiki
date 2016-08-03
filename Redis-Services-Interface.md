@@ -7,11 +7,11 @@
 
 ## Output
 
-1. attributes: state, payload
+1. attributes: state, data
 1. state == "processed" when complete
 1. state == "error" when error
 1. error == error msg if there is an error. otherwise nil or not present.
-1. payload is the stringified data array of features or empty if error.
+1. data is the stringified data array of features or empty if error.
 
 ## Testing
 
