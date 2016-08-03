@@ -1,0 +1,26 @@
+## Beta testing endpoint
+
+http://10.104.1.144:3003/api/socialmediaposts
+
+# Auth
+
+HTTP basic auth can be enabled for the endpoint, as needed.
+
+## Example
+
+```
+curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" -d "{
+  \"post_id\": \"101\",
+  \"post_type\": \"twitter\",
+  \"text\": \"about cats\",
+  \"hashtags\": [\"cats\", \"meow\"],
+  \"timestamp_ms\": 1470237258000,
+  \"post_url\": \"http://twitter.com/1234567890\"
+}" "http://10.104.1.144:3003/api/socialmediaposts"
+```
+
+## Constraints
+
+1. post_id + post_type is unique index. returns code 500 if fails.
+1. required: post+id, post_type, post_url, timestamp_ms. returns code 422 if invalid.
+1. post_type can be any unambiguous identifier.
