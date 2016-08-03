@@ -17,7 +17,8 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
   \"lang\": \"en\",
   \"text\": \"about cats\",
   \"hashtags\": [\"cats\", \"meow\"],
-  \"timestamp_ms\": 1470237258000,
+  \"image_urls\": [\"https://cdn.twit.com/abc.jpg\"],
+  \"timestamp_ms\": "1470237258000",
   \"post_url\": \"http://twitter.com/1234567890\"
 }" "http://10.104.1.144:3003/api/socialmediaposts"
 ```
@@ -27,3 +28,4 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 1. post_id + post_type is unique index. returns code 500 if fails.
 1. required: post_id, post_type, post_url, timestamp_ms. returns code 422 if invalid.
 1. post_type can be any unambiguous identifier.
+1. timestamp_ms can be epoch time (as string) or ISO date-time (as string).
