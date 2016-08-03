@@ -2,7 +2,7 @@
 
 http://10.104.1.144:3003/api/socialmediaposts
 
-# Auth
+## Auth
 
 HTTP basic auth can be enabled for the endpoint, as needed.
 
