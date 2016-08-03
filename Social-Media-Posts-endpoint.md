@@ -9,6 +9,8 @@ HTTP basic auth can be enabled for the endpoint, as needed.
 ## Example
 
 ```
+# example uses Twitter but can be from Instagram, FB, etc. as specified in post_type
+
 curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" -d "{
   \"post_id\": \"101\",
   \"post_type\": \"twitter\",
