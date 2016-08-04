@@ -23,7 +23,7 @@
 1. data: an array of feature values, or empty if error.
 
 ## Redis channels
-N.B. we will all use the genie::
+N.B. we will all use the genie:
 
 ###Featurize Creation
 1. Text Syntax - feature_txt
