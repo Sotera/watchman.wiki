@@ -3,7 +3,11 @@
 ## Input
 
 1. state == "new"
+1. start_time_ms == timestamp in millis of the window start time
+1. end_time_ms == timestamp in millis of the window end time
+1. job_id == id of the job being run
 1. other service-specific attrs
+
 
 ## Output
 
