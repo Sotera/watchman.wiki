@@ -22,6 +22,16 @@
 1. error == error msg if there is an error. otherwise nil or not present.
 1. data: an array of feature values, or empty if error.
 
+## Redis channels
+N.B. we will all use the genie::
+###Featurize Creation
+1. Text Syntax - feature_txt
+2. Images      - feature_img
+###Cluster Creation
+1. Text Syntax Clustering - clust_txt
+2. Hashtag Clustering     - clust_hash
+3. Image Clustering       - clust_img
+
 ## Testing
 
 1. job should fail when service-specific attrs are missing and provide error details.
