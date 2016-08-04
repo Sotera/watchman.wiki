@@ -3,8 +3,6 @@
 ## Input
 
 1. state == "new"
-1. start_time_ms == timestamp in millis of the window start time
-1. end_time_ms == timestamp in millis of the window end time
 1. job_id == id of the job being run
 1. other service-specific attrs
 
@@ -13,6 +11,8 @@
 1. result_url == the endpoint to post a result
 1. similarity_threshold
 1. similarity_method == custom or falconn
+1. start_time_ms == timestamp in millis of the window start time
+1. end_time_ms == timestamp in millis of the window end time
 
 ## Output
 
