@@ -13,6 +13,7 @@
 1. similarity_method == custom or falconn
 1. start_time_ms == timestamp in millis of the window start time
 1. end_time_ms == timestamp in millis of the window end time
+1. language
 
 ## Output
 
@@ -27,12 +28,12 @@ N.B. we will all use the genie:
 
 ###Featurize Creation
 1. Text Syntax - feature_txt
-2. Images      - feature_img
+1. Images      - feature_img
 
 ###Cluster Creation
 1. Text Syntax Clustering - clust_txt
-2. Hashtag Clustering     - clust_hash
-3. Image Clustering       - clust_img
+1. Hashtag Clustering     - clust_hash
+1. Image Clustering       - clust_img
 
 ## Testing
 
