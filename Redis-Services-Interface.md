@@ -8,6 +8,11 @@
 1. job_id == id of the job being run
 1. other service-specific attrs
 
+## Cosine Similarity specific input
+1. query_url == the endpoint to query for data/scrolling
+1. result_url == the endpoint to post a result
+1. similarity_threshold
+1. similarity_method == custom or falconn
 
 ## Output
 
