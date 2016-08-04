@@ -24,9 +24,11 @@
 
 ## Redis channels
 N.B. we will all use the genie::
+
 ###Featurize Creation
 1. Text Syntax - feature_txt
 2. Images      - feature_img
+
 ###Cluster Creation
 1. Text Syntax Clustering - clust_txt
 2. Hashtag Clustering     - clust_hash
