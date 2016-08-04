@@ -3,7 +3,7 @@
 ## Input
 
 1. state == "new"
-1. other service-dependent attrs
+1. other service-specific attrs
 
 ## Output
 
@@ -11,12 +11,12 @@
 1. state == "processed" when complete
 1. state == "error" when error
 1. error == error msg if there is an error. otherwise nil or not present.
-1. data is the stringified data array of features or empty if error.
+1. data: an array of feature values, or empty if error.
 
 ## Testing
 
-1. job should fail when service-dependent attrs are missing and provide error details.
-1. job should fail if internal network calls, file ops, any I/O fails.
+1. job should fail when service-specific attrs are missing and provide error details.
+1. job should fail if internal network calls, file ops, or any I/O fails.
 
 ## TODO
 
