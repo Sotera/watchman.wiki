@@ -25,7 +25,7 @@
 1. data: an array of feature values, or empty if error.
 
 ## Redis channels
-N.B. we will all use the genie:
+N.B. prefix channel names with 'genie:'
 
 ###Featurize Creation
 1. Text Syntax - feature_txt
@@ -43,5 +43,5 @@ N.B. we will all use the genie:
 
 ## TODO
 
-1. create unique redis keys, incl. separating 'features' by featurizer type.
+1. create system-wide unique redis keys.
 2. decide on a consistent system-testing strategy for all service developers.
