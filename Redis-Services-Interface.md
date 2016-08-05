@@ -6,7 +6,15 @@
 1. job_id == id of the job being run
 1. other service-specific attrs
 
-## Cosine Similarity specific input
+## Output
+
+1. attributes: state, data
+1. state == "processed" when complete
+1. state == "error" when error
+1. error == error msg if there is an error. otherwise nil or not present.
+1. data: an array of feature values, or empty if error.
+
+### Cosine Similarity specific input
 1. query_url == the endpoint to query for data/scrolling
 1. result_url == the endpoint to post a result
 1. similarity_threshold
@@ -15,14 +23,6 @@
 1. end_time_ms == timestamp in millis of the window end time
 1. language == en ..?
 1. data_type == text or image
-
-## Output
-
-1. attributes: state, data
-1. state == "processed" when complete
-1. state == "error" when error
-1. error == error msg if there is an error. otherwise nil or not present.
-1. data: an array of feature values, or empty if error.
 
 ## Redis channels
 N.B. prefix channel names with 'genie:'
