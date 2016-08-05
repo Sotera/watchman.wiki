@@ -12,7 +12,7 @@
 1. state == "processed" when complete
 1. state == "error" when error
 1. error == error msg if there is an error. otherwise nil or not present.
-1. data: an array of feature values, or empty if error.
+1. data: an array of feature values, or null if error. **Set an empty array to represent processed but no results**
 
 ### Cosine Similarity specific input
 1. query_url == the endpoint to query for data/scrolling
