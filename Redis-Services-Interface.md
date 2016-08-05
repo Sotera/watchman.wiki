@@ -21,7 +21,7 @@
 1. similarity_method == custom or falconn
 1. start_time_ms == timestamp in millis of the window start time
 1. end_time_ms == timestamp in millis of the window end time
-1. language == en ..?
+1. lang == en ..?
 1. data_type == text or image
 
 ## Redis channels
