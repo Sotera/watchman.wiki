@@ -25,7 +25,7 @@
 1. data_type == text or image
 
 ### Image Feature Extraction specific input
-1. image_urls == '{"image_urls":["http://www.foo.com","http://www.bar.com"]}'
+1. image_urls == '{"image_urls":["http...com","http...com"]}'
 
 ## Redis channels
 N.B. prefix channel names with 'genie:'
