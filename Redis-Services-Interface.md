@@ -24,6 +24,9 @@
 1. lang == en ..?
 1. data_type == text or image
 
+### Image Feature Extraction specific input
+1. urls
+
 ## Redis channels
 N.B. prefix channel names with 'genie:'
 
