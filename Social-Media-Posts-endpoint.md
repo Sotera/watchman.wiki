@@ -25,7 +25,7 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 
 ## Constraints
 
-1. post_id + post_type is unique index. returns code 500 if fails.
+1. post_id is unique index. returns code 500 if fails.
 1. required: post_id, post_type, post_url, timestamp_ms. returns code 422 if invalid.
 1. post_type can be any unambiguous identifier.
 1. timestamp_ms can be epoch time (as string) or ISO date-time (as string).
