@@ -25,7 +25,7 @@
 1. data_type == text or image
 
 ### Image Feature Extraction specific input
-1. image_urls == '{"image_urls":["http...com","http...com"]}'
+1. urls == a stringified json object with a urls property which is equal to the urls field in the social media post object
 
 ## Redis channels
 N.B. prefix channel names with 'genie:'
