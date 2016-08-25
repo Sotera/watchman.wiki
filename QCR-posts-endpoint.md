@@ -30,5 +30,6 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 1. post_type can be any unambiguous identifier.
 1. timestamp_ms can be epoch time (as string) or ISO date-time (as string).
 
-## Useful Commands
+## Useful Information
 1. slc ctl env-set 1 IGNORE_QCR=0    //Turn on-off QCR pipe
+2. To run jobs edit the run-jobs.js file and execute it
