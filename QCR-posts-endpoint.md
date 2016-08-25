@@ -31,4 +31,4 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 1. timestamp_ms can be epoch time (as string) or ISO date-time (as string).
 
 ## Useful Commands
-1. slc ctl env-set 1 IGNORE_QCR=0    Turn on / off QCR pipe
+1. slc ctl env-set 1 IGNORE_QCR=0    //Turn on-off QCR pipe
