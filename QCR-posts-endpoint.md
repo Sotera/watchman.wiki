@@ -29,3 +29,6 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 1. required: post_id, post_type, post_url, timestamp_ms. returns code 500 if invalid.
 1. post_type can be any unambiguous identifier.
 1. timestamp_ms can be epoch time (as string) or ISO date-time (as string).
+
+## Useful Commands
+1. slc ctl env-set 1 IGNORE_QCR=0    Turn on / off QCR pipe
