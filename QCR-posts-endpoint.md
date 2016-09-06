@@ -20,7 +20,7 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
   \"image_urls\": [\"https://cdn.twit.com/abc.jpg\"],
   \"timestamp_ms\": "1470237258000",
   \"post_url\": \"http://twitter.com/1234567890\"
-}" "http://10.104.1.144:3003/api/socialmediaposts"
+}" "http://10.104.1.144:3003/api/qcr/insert"
 ```
 
 ## Constraints
