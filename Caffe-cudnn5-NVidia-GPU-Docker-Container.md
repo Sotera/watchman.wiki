@@ -20,6 +20,8 @@ This creates the new Docker layer holding the necessary NVidia, Cuda, and NN5 pa
 | N/A | (__continued__) |  cuda:8.0-cudnn |
 | Dockerfile-caffe | Dockerfile-caffe-cudnn5 |  |
 
+Dockerfile-ubuntu-cudnn5 is almost entirely based on the three Dockerfiles provided by NVidia with the addition of the (partial) installation of the driver components to get additional needed shared libraries.
+
 ### Dockerfile-caffe-cudnn5
 This file is very similar to the non-GPU file Dockerfile-caffe.  The differences are:
 
@@ -28,5 +30,14 @@ This file is very similar to the non-GPU file Dockerfile-caffe.  The differences
 | FROM ubuntu:14.04 | FROM sotera/ubuntu-cudnn5:1.0 | use the Docker container that provides the GPU dependencies |
 | make -j"$(nproc)" all | make all | Multi-threaded build fails on GPU AMI due to race condition |
 | https://raw.githubusercontent.com/Sotera/watchman/cudnn5/firmament/caffe/Makefile.config | https://raw.githubusercontent.com/Sotera/watchman/cudnn5/firmament/caffe/Makefile.config | Build Caffe with GPU and NN5 libraries |
+
+# NVidia Drivers
+NVidia drivers are obtained from 
+
+# References
+[NVidia Docker source on GitHub](https://github.com/NVIDIA/nvidia-docker)
+[Caffe Ubuntu Installation Instructions](http://caffe.berkeleyvision.org/install_apt.html)
+[Caffe Installation instructions from EC2 (a little out of date but useful)](https://github.com/BVLC/caffe/wiki/Install-Caffe-on-EC2-from-scratch-(Ubuntu,-CUDA-7,-cuDNN-3))
+
 
 
