@@ -80,6 +80,7 @@ Note Corollary: There are many references to apt-get packages for NVidia drivers
  * [cuda runtime](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/runtime/Dockerfile)
  * [cuda devel](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/devel/Dockerfile)
  * [cudnn5 devel](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/devel/cudnn5/Dockerfile)
+ * [Installation Instructions Wiki](https://github.com/NVIDIA/nvidia-docker/wiki/Installation)
 * [Caffe Ubuntu Installation Instructions](http://caffe.berkeleyvision.org/install_apt.html)
 * [Caffe Installation instructions from EC2 (a little out of date but useful)](https://git.io/vPXD0)
 
