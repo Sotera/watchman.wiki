@@ -40,6 +40,11 @@ Note:  One of the issues that I ran into is that the Ubuntu 14 repo has version 
 
 Note Corollary: There are many references to apt-get packages for NVidia drivers on the Internet.  DO NOT USE THESE.  Use the .run file.
 
+# Useful tools
+* nvidia-smi -- This tool shows GPU activity and can be used as a first test for proper configuration.  It should run in the Docker container.  It only shows useful results in the host because Docker processes are really host processes.
+* dmesg |grep -i "nvid\|nvrm" -- Find NVidia related system messages
+* ls /usr/lib/x86_64-linux-gnu | grep libnvidia-ml  -- Determine version of installed shared libraries
+
 # References
 * [NVidia Docker source on GitHub](https://github.com/NVIDIA/nvidia-docker)
  * [cuda runtime](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/runtime/Dockerfile)
