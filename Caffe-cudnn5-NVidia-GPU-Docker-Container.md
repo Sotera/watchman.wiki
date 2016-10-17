@@ -1,7 +1,7 @@
 # NVIdia and Docker
 Unlike most Docker containers, NVidia GPU containers are tightly coupled to the specific version of the NVidia GPU drivers on the underlying operating system.  Trying to keep these versions matched while building the container can be a frustrating exercise.  NVidia's own installer conspires against you.
 
-# What Currently Works
+# What Currently Works  (2016-10-17)
 A Ubuntu 14.04 AMI built with NVidia driver version 367.57.  (Filename: NVIDIA-Linux-x86_64-367.57.run)
 
 ## Details
