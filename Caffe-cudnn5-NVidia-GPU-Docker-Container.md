@@ -20,4 +20,9 @@ This creates the new Docker layer holding the necessary NVidia, Cuda, and NN5 pa
 | N/A | (__continued__) |  cuda:8.0-cudnn |
 | Dockerfile-caffe | Dockerfile-caffe-cudnn5 |  |
 
- 
+### Dockerfile-caffe-cudnn5
+This file is very similar to the non-GPU file Dockerfile-caffe.  The differences are:
+
+|  Dockerfile-caffe | Dockerfile-caffe-cudnn5 |
+| --- | --- |
+
