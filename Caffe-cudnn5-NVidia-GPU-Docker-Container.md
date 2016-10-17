@@ -38,6 +38,8 @@ NVidia drivers are obtained from us.download.nvidia.com.  You supposed to first 
 
 Note:  One of the issues that I ran into is that the Ubuntu 14 repo has version 367.48 as the latest version, however NVidia has pulled this driver from their download site.  The result is it is impossible to create a Docker container with shared libraries that match the resulting underlying OS version.  You have to manually install the 367.57 version on the AMI and then in the container.  Because this version is just slightly ahead of Ubuntu everything works and no spurious updates occur.
 
+Note Corollary: There are many references to apt-get packages for NVidia drivers on the Internet.  DO NOT USE THESE.  Use the .run file.
+
 # References
 * [NVidia Docker source on GitHub](https://github.com/NVIDIA/nvidia-docker)
  * [cuda runtime](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/runtime/Dockerfile)
