@@ -29,7 +29,7 @@ This file is very similar to the non-GPU file Dockerfile-caffe.  The differences
 | --- | --- | --- |
 | FROM ubuntu:14.04 | FROM sotera/ubuntu-cudnn5:1.0 | use the Docker container that provides the GPU dependencies |
 | make -j"$(nproc)" all | make all | Multi-threaded build fails on GPU AMI due to race condition |
-| https://raw.githubusercontent.com/Sotera/watchman/cudnn5/firmament/caffe/Makefile.config | https://raw.githubusercontent.com/Sotera/watchman/cudnn5/firmament/caffe/Makefile.config | Build Caffe with GPU and NN5 libraries |
+| https://raw.githubusercontent.com/Sotera/ social-sandbox/event_detection/ firmament/caffe/Makefile.config  | https://raw.githubusercontent.com/Sotera/ watchman/cudnn5/ firmament/caffe/Makefile.config | Build Caffe with GPU and NN5 libraries |
 
 # NVidia Drivers
 NVidia drivers are obtained from us.download.nvidia.com.  You supposed to first register at:  [NVidia Developer](https://developer.nvidia.com/).  The following wget will retrieve the version 367.57 driver:
