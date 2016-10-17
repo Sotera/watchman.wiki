@@ -32,13 +32,17 @@ This file is very similar to the non-GPU file Dockerfile-caffe.  The differences
 | https://raw.githubusercontent.com/Sotera/watchman/cudnn5/firmament/caffe/Makefile.config | https://raw.githubusercontent.com/Sotera/watchman/cudnn5/firmament/caffe/Makefile.config | Build Caffe with GPU and NN5 libraries |
 
 # NVidia Drivers
-NVidia drivers are obtained from 
+NVidia drivers are obtained from us.download.nvidia.com.  You supposed to first register at:  [NVidia Developer](https://developer.nvidia.com/).  The following wget will retrieve the version 367.57 driver:
+
+    http://us.download.nvidia.com/XFree86/Linux-x86_64/367.57/NVIDIA-Linux-x86_64-367.57.run
+
+Note:  One of the issues that I ran into is that the Ubuntu 14 repo has version 367.48 as the latest version, however NVidia has pulled this driver from their download site.  The result is it is impossible to create a Docker container with shared libraries that match the resulting underlying OS version.  You have to manually install the 367.57 version on the AMI and then in the container.  Because this version is just slightly ahead of Ubuntu everything works and no spurious updates occur.
 
 # References
 * [NVidia Docker source on GitHub](https://github.com/NVIDIA/nvidia-docker)
-** [cuda runtime](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/runtime/Dockerfile)
-** [cuda devel](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/devel/Dockerfile)
-** [cudnn5 devel](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/devel/cudnn5/Dockerfile)
+ * [cuda runtime](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/runtime/Dockerfile)
+ * [cuda devel](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/devel/Dockerfile)
+ * [cudnn5 devel](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/devel/cudnn5/Dockerfile)
 * [Caffe Ubuntu Installation Instructions](http://caffe.berkeleyvision.org/install_apt.html)
 * [Caffe Installation instructions from EC2 (a little out of date but useful)](https://git.io/vPXD0)
 
