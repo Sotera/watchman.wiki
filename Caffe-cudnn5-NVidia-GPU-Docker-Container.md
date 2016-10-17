@@ -7,7 +7,7 @@ A Ubuntu 14.04 AMI built with NVidia driver version 367.57.  (Filename: NVIDIA-L
 ## Details
 
 ### configure_gpu.sh
-The file watchman/services/configure_gpu.sh contains the detailed steps for configuring an Ubuntu 14.04 AMI with the above driver.  Note that the driver file is also run INSIDE the Docker container with the --no-kernel-module to get shared libraries required by the CUDA version of Caffe.
+The file watchman/services/configure_gpu.sh contains the detailed steps for configuring an Ubuntu 14.04 AMI with the above driver.  Note that the driver file is also run INSIDE the Docker container with the __--no-kernel-module flag__ to make shared libraries required by the build of the CUDA version of Caffe available.
 
 ### Dockerfile-ubuntu-cudnn5
 This creates the new Docker layer holding the necessary NVidia, Cuda, and NN5 parts that the GPU enabled Caffe container depends on.
@@ -23,6 +23,10 @@ This creates the new Docker layer holding the necessary NVidia, Cuda, and NN5 pa
 ### Dockerfile-caffe-cudnn5
 This file is very similar to the non-GPU file Dockerfile-caffe.  The differences are:
 
-|  Dockerfile-caffe | Dockerfile-caffe-cudnn5 |
-| --- | --- |
+|  Dockerfile-caffe | Dockerfile-caffe-cudnn5 | Comment |
+| --- | --- | --- |
+| FROM ubuntu:14.04 | FROM sotera/ubuntu-cudnn5:1.0 | use the Docker container that provides the GPU dependencies |
+| make -j"$(nproc)" all | make all | Multi-threaded build fails on GPU AMI due to race condition |
+| https://raw.githubusercontent.com/Sotera/watchman/cudnn5/firmament/caffe/Makefile.config | https://raw.githubusercontent.com/Sotera/watchman/cudnn5/firmament/caffe/Makefile.config | Build Caffe with GPU and NN5 libraries |
+
 
