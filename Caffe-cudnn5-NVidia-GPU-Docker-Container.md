@@ -35,9 +35,12 @@ This file is very similar to the non-GPU file Dockerfile-caffe.  The differences
 NVidia drivers are obtained from 
 
 # References
-[NVidia Docker source on GitHub](https://github.com/NVIDIA/nvidia-docker)
-[Caffe Ubuntu Installation Instructions](http://caffe.berkeleyvision.org/install_apt.html)
-[Caffe Installation instructions from EC2 (a little out of date but useful)](https://git.io/vPXD0)
+* [NVidia Docker source on GitHub](https://github.com/NVIDIA/nvidia-docker)
+** [cuda runtime](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/runtime/Dockerfile)
+** [cuda devel](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/devel/Dockerfile)
+** [cudnn5 devel](https://github.com/NVIDIA/nvidia-docker/blob/master/ubuntu-14.04/cuda/8.0/devel/cudnn5/Dockerfile)
+* [Caffe Ubuntu Installation Instructions](http://caffe.berkeleyvision.org/install_apt.html)
+* [Caffe Installation instructions from EC2 (a little out of date but useful)](https://git.io/vPXD0)
 
 
 
