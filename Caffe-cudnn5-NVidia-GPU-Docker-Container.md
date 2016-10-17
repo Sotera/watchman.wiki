@@ -37,7 +37,7 @@ NVidia drivers are obtained from
 # References
 [NVidia Docker source on GitHub](https://github.com/NVIDIA/nvidia-docker)
 [Caffe Ubuntu Installation Instructions](http://caffe.berkeleyvision.org/install_apt.html)
-[Caffe Installation instructions from EC2 (a little out of date but useful)](https://github.com/BVLC/caffe/wiki/Install-Caffe-on-EC2-from-scratch-(Ubuntu,-CUDA-7,-cuDNN-3))
+[Caffe Installation instructions from EC2 (a little out of date but useful)](https://git.io/vPXD0)
 
 
 
