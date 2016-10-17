@@ -31,6 +31,36 @@ This file is very similar to the non-GPU file Dockerfile-caffe.  The differences
 | make -j"$(nproc)" all | make all | Multi-threaded build fails on GPU AMI due to race condition |
 | https://raw.githubusercontent.com/Sotera/ social-sandbox/event_detection/ firmament/caffe/Makefile.config  | https://raw.githubusercontent.com/Sotera/ watchman/cudnn5/ firmament/caffe/Makefile.config | Build Caffe with GPU and NN5 libraries |
 
+### Device mapping
+The GPU Docker container requires additional flags:
+
+    --device=/dev/nvidiactl --device=/dev/nvidia-uvm --device=/ddev/nvidia0 
+
+Or the Firmament configuration must pass this information via the Docker API e.g.:
+```
+:
+  {
+    "name": "caffe",
+    "Image": "sotera/watchman-caffe-cudnn5:2.0",
+    "DockerFilePath": "",
+    "Hostname": "caffe",
+    "HostConfig": {
+      "VolumesFrom": [
+        "data-container"
+      ],
+      "Links": [
+        "redis:redis"
+      ],
+      "Devices" : [
+        { "PathOnHost": "/dev/nvidiactl", "PathInContainer": "/dev/nvidiactl", "CgroupPermissions": "mrw"},
+        { "PathOnHost": "/dev/nvidia-uvm", "PathInContainer": "/dev/nvidia-uvm", "CgroupPermissions": "mrw"},
+        { "PathOnHost": "/dev/nvidia0", "PathInContainer": "/dev/nvidia0", "CgroupPermissions": "mrw"}
+      ]
+    }
+  },
+:
+```
+
 # NVidia Drivers
 NVidia drivers are obtained from us.download.nvidia.com.  You supposed to first register at:  [NVidia Developer](https://developer.nvidia.com/).  The following wget will retrieve the version 367.57 driver:
 
