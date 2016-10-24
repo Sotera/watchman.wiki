@@ -7,7 +7,11 @@ Content-type: `application/json`
 ### POST /translate/detect
 
 ```
-{"text": "el perro is muy peludo"}
+# Request
+{"text": "حاصرت القوات الكردية، المشاركة في الهجوم على تنظيم الدولة الإسلامية لاستعادة مدينة الموصل العراقية، بلدة بعشيقة، شمالي البلاد."}
+
+# Response
+"ar"
 ```
 
 ### POST /translate/en
@@ -15,22 +19,50 @@ Content-type: `application/json`
 #### text to English
 
 ```
-{"text": "el perro is muy peludo"}
+# Request
+{"text": "حاصرت القوات الكردية، المشاركة في الهجوم على تنظيم الدولة الإسلامية لاستعادة مدينة الموصل العراقية، بلدة بعشيقة، شمالي البلاد."}
+
+# Response
+"The Kurdish forces surrounded, participating in the attack on the Islamic State to reclaim the northern Iraqi city of Mosul, a town with a mistress, the North of the country."
 ```
 
 ### POST /extract/textract
 
 ```
-{"text": "<p>Barack Obama</p>",
+# Request
+{"text": "<div><div>Mosul Iraq</div></div>",
 "mime_type": "text/html"}
+
+# Response
+"Mosul Iraq"
 ```
 
 ### POST /extract/entities
 
 ```
-{"text": "<p>Barack Obama</p>",
+# Request
+{"text": "<p>The Kurdish forces surrounded, participating in the attack on the Islamic State to reclaim the northern Iraqi city of Mosul</p>",
 "mime_type": "text/html",
 "extract_type": "mitie"} # mitie, stanford
+
+# Response
+[
+  {
+    "score": 1.0291898759148814,
+    "tag": "ORGANIZATION",
+    "label": "Islamic State"
+  },
+  {
+    "score": 1.1319111014626635,
+    "tag": "MISC",
+    "label": "Iraqi"
+  },
+  {
+    "score": 1.4876167809342686,
+    "tag": "LOCATION",
+    "label": "Mosul"
+  }
+]
 ```
 
 ### POST /extract/addimageurls
@@ -38,24 +70,53 @@ Content-type: `application/json`
 Note: used in conjunction with `/getcaptions` for neuraltalk2 processing
 
 ```
-# post array of image urls
-["https://upload.wikimedia.org/wikipedia/commons/a/a8/Roskilde_Station_2015-03-30-4761.jpg",
-"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Kaiseradler_Aquila_heliaca_e_amk.jpg/320px-Kaiseradler_Aquila_heliaca_e_amk.jpg"]
+Request
+["http://ichef.bbci.co.uk/news/ws/736/amz/worldservice/live/assets/images/2016/10/24/161024073836_calais_camp_640x360_reuters_nocredit.jpg"]
 
+Response
 # returns an array of objects with 'sha256sum' property. pass those values to /getcaptions
 ```
 
 ### POST /extract/getcaptions
 
 ```
-# post array of sha id's from /addimageurls
-["734f4","938f9"]
+Request 
+# sha id's from /addimageurls response
+["734f4"]
+
+Response
+[
+  {
+    "caption": "a group of people standing next to a train"
+  }
+]
 ```
 
 ### POST /geocoder/forward-geo
 
 ```
-{"address": "123 Main St. Austin TX"}
+Request
+{"address": "Mosul Iraq"}
+
+Response
+[
+  {
+    "latitude": 36.34585235,
+    "longitude": 43.098576921383,
+    "country": "العراق",
+    "city": "Mosul",
+    "state": "نینوى",
+    "countryCode": "IQ"
+  },
+  {
+    "latitude": 36.3466059,
+    "longitude": 43.127008,
+    "country": "العراق",
+    "city": "موصل",
+    "state": "نینوى",
+    "countryCode": "IQ"
+  }
+]
 ```
 
 ### POST /extract/features
@@ -64,8 +125,11 @@ Note: Used in conjunction with `/jobs/status` endpoint.
 Currently, must be a public access .zip file.
 
 ```
+Request
 {"archive_url": "https://s3.amazon.com/path/to/file.zip"}
 
+Response
+[{"filename": "file1.jpg", "features": [1, 0.5, 2, ...]}, ...]
 # returns job_id for querying jobs/status endpoint
 ```
 
