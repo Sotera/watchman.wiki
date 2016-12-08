@@ -1,5 +1,7 @@
 ## Watchman Services Endpoints
 
+[4 min screencast](https://youtu.be/8uk4asfOA74)
+
 Watchman is a data analytics toolkit that allows rapid prototyping through a series of REST endpoints that analyze both text and images. Endpoints can be programmatically chained together to create small, powerful apps, without the burden of installing 3rd party software, handling deployments, or writing custom code. All you need is an HTTP client within any programming language, or just use cURL to try it out.
 
 API root: `/api`
