@@ -24,19 +24,26 @@ The Softmax function
 
 ![](http://watchman.s3.amazonaws.com/docs/research/images/dayprotest_0_layer_prob.png)
 
-This makes the determination that this image from our “day protest image collection” is likely to be an image of Maypole due to the 0.47 in bucket #645 (of 1000):
+This makes the determination that this image from our “day protest image collection” is likely to be an image of Maypole due to the 0.47 in bucket #645 (of 1000) (note the light-posts surrounded by a crowd):
 
-I intuitively hate the Softmax function, however I get better results by creating non-algebraic vectors for each cluster comprised of the individual max values for each bucket for each cluster and computing the dot-product between this “max” vector and the vector for each picture than I do by using a more algebraic approach and computing a distance from the average of each cluster for each picture.  
+I intuitively hate the Softmax function, however I get better results by creating non-algebraic vectors for each cluster comprised of the individual max values for each bucket for each cluster and computing the dot-product between this “max” vector and the vector for each picture than I do by using a more algebraic approach and computing a distance from the average of each cluster for each picture. 
 
-Average vectors for each cluster at the “fc8”  versus My “Max” vectors of the “prob” layer for each of my four clusters versus:
- 
- 
+The next image contains the four "cluster vectors" based on the fc8 vectors computed by averaging the fc8 values of each image.  We can see that discrimination is tenuous.
 
-Metric: minimal distance from average of image’s “fc8” result
-Successful assignment:  96 of 197 (48 %)	Metric: maximum of dot product of “max” vector and image’s “prob” result
-Successful assignment:  146 of 197 ( 74% )
-	Note that most buckets strongly associate with just one cluster (color)
+![](http://watchman.s3.amazonaws.com/docs/research/images/per-cluster-fc8-mindist-from-avg.png)
 
-This method approaches being the same thing as assigning specific output features to each bucket.  It looks like we found 8 or so buckets per cluster in this way for our four clusters.  Since the output vector size is 1000, there is clearly a limit to how many clusters we can associate in this way.  It is clearly less than 1000/8 = 125 and because we have to assume bucket choices are random, my guess is that the limit is closer to 16 or so clusters that we can discriminated in this way and once we go beyond that, the odd of vector collisions go up and the accuracy will go down.  The accuracy is also likely proportional to the number of clusters, so possibly by the time we get to 8 clusters the accuracy may drop below 50%.
+We can contrast the above image with the prob vectors for each cluster aggregated using the max function on each bucket:
+
+![](http://watchman.s3.amazonaws.com/docs/research/images/per-cluster-prob-max_dot_product.png)
+
+| LAYER: |  fc8  |  prob  |
+|:------:|:-----:|:------:|
+| Aggregation Function: | average()  |  max()  |
+| Successful assignments: | 96 of 197 | 146 of 197 |
+| Percent: | 48% | 74% |
+
+Note that most buckets in the prob image strongly associate with just one cluster (color)
+
+This "prob-max-dot" method approaches being the same thing as assigning specific output features to each bucket.  It looks like we found 8 or so buckets per cluster in this way for our four clusters.  Since the output vector size is 1000, there is clearly a limit to how many clusters we can associate in this way.  It is clearly less than 1000/8 = 125 and because we have to assume bucket choices are random, my guess is that the limit is closer to 16 or so clusters that we can discriminated in this way and once we go beyond that, the odd of vector collisions go up and the accuracy will go down.  The accuracy is also likely proportional to the number of clusters, so possibly by the time we get to 8 clusters the accuracy may drop below 50%.
 
 The code currently uses average-matching against the “fc7” layer with similar results to the average-matching against the “fc8” layer found above.
