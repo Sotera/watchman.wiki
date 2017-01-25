@@ -10,6 +10,13 @@ We use the BLVC Reference model (https://github.com/BVLC/caffe/tree/master/model
 
    c.  prob: This layer is just the softmax function applied to the fc8 output.  The softmax function drives the network to a decision by exponentially amplifying the differences in the fc8 output layer.
 
+<table>
+<tr><td> <image src="http://watchman.s3.amazonaws.com/docs/research/images/dayconcert_0_layer_fc8.png" /> </td>
+    <td> <image src="http://watchman.s3.amazonaws.com/docs/research/images/SoftmaxFunction.png" /> </td>
+    <td> <image src="http://watchman.s3.amazonaws.com/docs/research/images/dayconcert_0_layer_prob.png" /> </td>
+</tr>
+<tr><td>fc8 layer</td><td>Softmax Function </td><td>prob layer</td></tr>
+</table>
 
 This makes the determination that this image from our “day protest cluster” is 47% likely to be an image of Maypole due to the 0.47 in bucket #645 (of 1000):
 
