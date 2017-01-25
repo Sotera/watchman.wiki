@@ -10,17 +10,21 @@ We use the BLVC Reference model (https://github.com/BVLC/caffe/tree/master/model
 
    c.  prob: This layer is just the softmax function applied to the fc8 output.  The softmax function drives the network to a decision by exponentially amplifying the differences in the fc8 output layer.
 
-<table>
-<tr><td> <image src="http://watchman.s3.amazonaws.com/docs/research/images/dayconcert_0_layer_fc8.png" /> </td>
-    <td> <image src="http://watchman.s3.amazonaws.com/docs/research/images/SoftmaxFunction.png" /> </td>
-    <td> <image src="http://watchman.s3.amazonaws.com/docs/research/images/dayconcert_0_layer_prob.png" /> </td>
-</tr>
-<tr><td>fc8 layer</td><td>Softmax Function </td><td>prob layer</td></tr>
-</table>
+For the first day-protestt image:
 
-This makes the determination that this image from our “day protest cluster” is 47% likely to be an image of Maypole due to the 0.47 in bucket #645 (of 1000):
+![](http://watchman.s3.amazonaws.com/docs/research/images/dayprotest_0-260x194.png)
 
- 
+We get an fc8 layer that looks like:
+
+![](http://watchman.s3.amazonaws.com/docs/research/images/dayprotest_0_layer_fc8.png)
+
+The Softmax function  
+![](http://watchman.s3.amazonaws.com/docs/research/images/SoftmaxFunction.png)
+<br />transforms fc8 to the prob layer:
+
+![](http://watchman.s3.amazonaws.com/docs/research/images/dayprotest_0_layer_prob.png)
+
+This makes the determination that this image from our “day protest image collection” is likely to be an image of Maypole due to the 0.47 in bucket #645 (of 1000):
 
 I intuitively hate the Softmax function, however I get better results by creating non-algebraic vectors for each cluster comprised of the individual max values for each bucket for each cluster and computing the dot-product between this “max” vector and the vector for each picture than I do by using a more algebraic approach and computing a distance from the average of each cluster for each picture.  
 
